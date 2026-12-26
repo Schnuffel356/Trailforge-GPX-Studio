@@ -1,24 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Trailforge Test" xmlns="http://www.topografix.com/GPX/1/1" xmlns:gpxtpx="http://www.garmin.com/xmlschemas/TrackPointExtension/v1">
-  <metadata><name>Gravelrunde Kaiserslautern</name><desc>Realistische GPX-Testdaten</desc></metadata>
-  <wpt lat="49.4441" lon="7.7673"><ele>245</ele><name>Startpunkt</name><desc>Treffpunkt</desc><sym>Flag</sym></wpt>
+  <metadata><name>Gravelrunde Europa</name><desc>Synthetische GPX-Testdaten, keine Navigationsroute</desc></metadata>
+  <wpt lat="46.0000000000" lon="2.0000000000"><ele>245</ele><name>Startpunkt</name><desc>Treffpunkt</desc><sym>Flag</sym></wpt>
   <trk><name>Gravelrunde</name><desc>Wald und Feldwege</desc>
     <trkseg>
-      <trkpt lat="49.4441" lon="7.7673"><ele>245</ele><time>2026-10-18T09:00:00Z</time><extensions><gpxtpx:TrackPointExtension><gpxtpx:hr>112</gpxtpx:hr></gpxtpx:TrackPointExtension></extensions></trkpt>
-      <trkpt lat="49.4458" lon="7.7720"><ele>249</ele><time>2026-10-18T09:01:30Z</time></trkpt>
-      <trkpt lat="49.4477" lon="7.7773"><ele>256</ele><time>2026-10-18T09:03:00Z</time></trkpt>
-      <trkpt lat="49.4499" lon="7.7830"><ele>270</ele><time>2026-10-18T09:04:40Z</time></trkpt>
+      <trkpt lat="46.0000000000" lon="2.0000000000"><ele>245</ele><time>2026-10-18T09:00:00Z</time><extensions><gpxtpx:TrackPointExtension><gpxtpx:hr>112</gpxtpx:hr></gpxtpx:TrackPointExtension></extensions></trkpt>
+      <trkpt lat="46.0017000000" lon="2.0043991282"><ele>249</ele><time>2026-10-18T09:01:30Z</time></trkpt>
+      <trkpt lat="46.0036000000" lon="2.0093598472"><ele>256</ele><time>2026-10-18T09:03:00Z</time></trkpt>
+      <trkpt lat="46.0058000000" lon="2.0146949601"><ele>270</ele><time>2026-10-18T09:04:40Z</time></trkpt>
     </trkseg>
     <trkseg>
-      <trkpt lat="49.4513" lon="7.7878"><ele>274</ele><time>2026-10-18T09:06:00Z</time></trkpt>
-      <trkpt lat="49.4525" lon="7.7922"><ele>266</ele><time>2026-10-18T09:07:20Z</time></trkpt>
-      <trkpt lat="49.4536" lon="7.7962"><ele>258</ele><time>2026-10-18T09:08:40Z</time></trkpt>
-      <trkpt lat="49.4546" lon="7.8004"><ele>250</ele><time>2026-10-18T09:10:00Z</time></trkpt>
+      <trkpt lat="46.0072000000" lon="2.0191876868"><ele>274</ele><time>2026-10-18T09:06:00Z</time></trkpt>
+      <trkpt lat="46.0084000000" lon="2.0233060195"><ele>266</ele><time>2026-10-18T09:07:20Z</time></trkpt>
+      <trkpt lat="46.0095000000" lon="2.0270499584"><ele>258</ele><time>2026-10-18T09:08:40Z</time></trkpt>
+      <trkpt lat="46.0105000000" lon="2.0309810943"><ele>250</ele><time>2026-10-18T09:10:00Z</time></trkpt>
     </trkseg>
   </trk>
   <rte><name>Alternative Rückfahrt</name>
-    <rtept lat="49.4546" lon="7.8004"><ele>250</ele></rtept>
-    <rtept lat="49.4490" lon="7.7850"><ele>258</ele></rtept>
-    <rtept lat="49.4441" lon="7.7673"><ele>245</ele></rtept>
+    <rtept lat="46.0105000000" lon="2.0309810943"><ele>250</ele></rtept>
+    <rtept lat="46.0049000000" lon="2.0165669296"><ele>258</ele></rtept>
+    <rtept lat="46.0000000000" lon="2.0000000000"><ele>245</ele></rtept>
   </rte>
 </gpx>
