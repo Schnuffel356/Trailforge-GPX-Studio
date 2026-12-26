@@ -1,0 +1,9 @@
+node_modules/
+dist/
+build/
+*.tsbuildinfo
+windows/*.syso
+windows/Editor.html
+windows/Notices.txt
+.DS_Store
+Thumbs.db
