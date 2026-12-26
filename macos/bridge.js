@@ -10,6 +10,6 @@ document.addEventListener('click', async (event) => {
         const text = await response.text();
         window.webkit.messageHandlers.saveFile.postMessage({name: link.download, text});
     } catch (error) {
-        window.alert('Speichern fehlgeschlagen. ' + error.message);
+        window.alert((document.documentElement.lang === 'en' ? 'Save failed. ' : 'Speichern fehlgeschlagen. ') + error.message);
     }
 }, true);
