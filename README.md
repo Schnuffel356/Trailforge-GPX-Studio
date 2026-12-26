@@ -1,8 +1,14 @@
 # Trailforge GPX Studio
 
-GPX-Editor 5.2 für Windows x64, macOS und den Browser. GPX-Dateien werden lokal verarbeitet. Für Straßen- und Geländekarte lädt die App OpenStreetMap-Daten über den terrestris-WMS. Die topografische Karte nutzt TopPlusOpen vom BKG.
+GPX-Editor 5.3 für Windows x64, macOS und den Browser. GPX-Dateien werden lokal verarbeitet. Für Straßen- und Geländekarte lädt die App OpenStreetMap-Daten über den terrestris-WMS. Die topografische Karte nutzt TopPlusOpen vom BKG.
 
 [Windows x64 herunterladen](https://github.com/Schnuffel356/Trailforge-GPX-Studio/releases/latest/download/Trailforge-GPX-Studio.exe) · [Alle Versionen](https://github.com/Schnuffel356/Trailforge-GPX-Studio/releases)
+
+## Sprache und Design · Language and theme
+
+**Deutsch** · Mit **EN** wechselst du zu Englisch. Mond und Sonne schalten zwischen dunklem und hellem Design um. Unter **Einstellungen → Darstellung** kannst du auch dem Systemdesign folgen. Die Auswahl bleibt auf dem Gerät gespeichert.
+
+**English** · Click **EN** in the toolbar or open **Einstellungen → Darstellung → Sprache → English**. Use the moon or sun for dark or light mode. To follow your device, select **Settings → Appearance → Theme → System**. Preferences are saved locally. Imported track names and GPX data remain unchanged.
 
 ## Windows-App starten
 
