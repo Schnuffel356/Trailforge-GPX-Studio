@@ -166,3 +166,20 @@
 .dark .bulk-tools .bulk-delete{color:#ffaaa0}
 .bulk-tools{flex:none;margin-top:8px}
 .merge-order summary{cursor:pointer;font-weight:700}
+
+.preferences{display:flex;align-items:center;gap:2px;border-radius:10px;padding:2px;background:var(--soft);border:1px solid var(--line)}
+.language-toggle{width:32px;height:30px;font-size:11px;letter-spacing:.04em;font-weight:800;border:0;border-radius:7px;background:transparent;color:var(--text)}
+.preferences button:hover{background:var(--panel);color:var(--accent)}
+.app.dark{color-scheme:dark;--muted:#b0bfb9;--line:#3e5049}
+.dark .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) saturate(.68) brightness(1.16) contrast(.86)}
+.dark .map-element,.dark .leaflet-container{background:#19221f}
+.dark .leaflet-control-zoom a,.dark .leaflet-control-attribution,.dark .leaflet-control-scale-line,.dark .leaflet-tooltip,.dark .map-coordinate-chip,.dark .map-float-controls,.dark .map-point-hint,.dark .drop-overlay>div{background:var(--panel)!important;color:var(--text)!important;border-color:var(--line)!important;text-shadow:none}
+.dark .leaflet-control-attribution a,.dark .map-float-controls .icon-btn,.dark .save-status{color:var(--green)}
+.dark .tool-button:not(.active),.dark .map-point-hint small,.dark .eyebrow{color:var(--muted)}
+.dark .optimize-warning{background:#463623;border-color:#785734;color:#ffdda0}
+.dark .danger-outline{color:#ffaaa0;border-color:#945650}
+.dark .brand-badge{color:#bcdfce;background:#30473d}
+.dark .recharts-brush-texts text{fill:var(--text)}
+@media(max-width:1050px){.topbar{gap:6px;padding-inline:10px}}
+@media(max-width:670px){.topbar .preferences,.topbar .project-name{display:none}}
+@media(max-width:370px){.topbar .brand>span{display:none}}

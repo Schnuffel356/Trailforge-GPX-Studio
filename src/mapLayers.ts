@@ -1,7 +1,7 @@
 import L from 'leaflet';
 import type {MapStyle} from './types';
 
-const bkgAttribution = 'Kartendarstellung: © <a href="https://www.bkg.bund.de">BKG</a> ' + new Date().getFullYear() + ' <a href="https://www.govdata.de/dl-de/by-2-0">dl-de/by-2-0</a> · <a href="https://sgx.geodatenzentrum.de/web_public/gdz/datenquellen/datenquellen_topplusopen.html">Datenquellen</a>';
+const bkgAttribution = '© <a href="https://www.bkg.bund.de">BKG</a> ' + new Date().getFullYear() + ' <a href="https://www.govdata.de/dl-de/by-2-0">dl-de/by-2-0</a> · <a href="https://sgx.geodatenzentrum.de/web_public/gdz/datenquellen/datenquellen_topplusopen.html">Datenquellen</a>';
 const terrestrisAttribution = '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, © Natural Earth Data, © GEBCO Bathymetric Compilation Group 2019, © <a href="https://terrestris.de/produkte/freier-osm-wms/">terrestris</a>';
 
 export function createMapLayer(style: MapStyle): L.TileLayer {

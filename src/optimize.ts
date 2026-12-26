@@ -1,3 +1,4 @@
+import {tr} from './i18n';
 import {GPSPoint,GPXTrack,deepCopy,uid} from './types';
 import {distance} from './geo';
 
@@ -145,7 +146,7 @@ function optimizeMixedSegment(points:GPSPoint[],xy:XY[],cumulative:number[],targ
 /** Resample along the original polyline. Only explicit spacing mode may cut corners. */
 export function optimizeTrack(track:GPXTrack,options:OptimizeOptions):Optimization{
   const {minSpacing:min,maxSpacing:max,preserveShape,interpolateValues}=options;
-  if(!Number.isFinite(min)||!Number.isFinite(max)||min<1||max<min||max>10000)throw Error('Punktabstände müssen zwischen 1 und 10.000 m liegen; der größte Abstand darf nicht kleiner sein als der kleinste.');
+  if(!Number.isFinite(min)||!Number.isFinite(max)||min<1||max<min||max>10000)throw Error(tr("Punktabstände müssen zwischen 1 und 10.000 m liegen; der größte Abstand darf nicht kleiner sein als der kleinste."));
   const out:Optimization={track:{...track,segments:[]},originalCount:0,count:0,added:0,retained:0,shortGaps:0,endpointExceptions:0,maxDeviation:0};
   for(const points of track.segments){
     out.originalCount+=points.length;

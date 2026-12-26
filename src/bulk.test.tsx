@@ -11,7 +11,7 @@ vi.mock('./MapCanvas',()=>({MapCanvas:(props:typeof state)=>{state=props;return 
 vi.mock('./ChartPanel',()=>({ChartPanel:()=>null}));
 vi.mock('./storage',async(load)=>{
   const storage=await load<typeof import('./storage')>();
-  return {...storage,getProjects:async()=>[initial],saveProject:vi.fn()};
+  return {...storage,getProjects:async()=>[initial],saveProject:vi.fn(async()=>{})};
 });
 
 it('verwaltet 50 Tracks, optimiert nur die Auswahl und entfernt gelöschte Tracks aus der Verbindungsreihenfolge',async()=>{

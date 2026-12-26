@@ -1,3 +1,4 @@
+import {tr} from './i18n';
 import {validatePoint} from './validation';
 import {COLORS,GPSPoint,GPXTrack,Project,uid} from './types';
 const GPX_NS='http://www.topografix.com/GPX/1/1';
@@ -8,7 +9,7 @@ const xml=(node?:Element) => node?new XMLSerializer().serializeToString(node):un
 const valid=(x:number,min:number,max:number)=>Number.isFinite(x)&&x>=min&&x<=max;
 function parsePoint(node:Element):GPSPoint {
   const lat=Number(node.getAttribute('lat')),lon=Number(node.getAttribute('lon'));
-  if(!valid(lat,-90,90)||!valid(lon,-180,180)||!node.hasAttribute('lat')||!node.hasAttribute('lon'))throw Error('GPS-Punkt mit ungültigen Koordinaten gefunden.');
+  if(!valid(lat,-90,90)||!valid(lon,-180,180)||!node.hasAttribute('lat')||!node.hasAttribute('lon'))throw Error(tr("GPS-Punkt mit ungültigen Koordinaten gefunden."));
   const eleString=value(node,'ele'),ele=eleString===undefined?undefined:Number(eleString);
   const time=value(node,'time');
   const point:GPSPoint = {id:uid(),lat,lon,ele:Number.isFinite(ele)?ele:undefined,time,
@@ -18,11 +19,11 @@ function parsePoint(node:Element):GPSPoint {
   validatePoint(point);return point;
 }
 export function parseGPX(content:string,fileName='Import.gpx',offset=0):{tracks:GPXTrack[],waypoints:GPSPoint[],metadata?:string,namespaceAttrs:Record<string,string>} {
-  if(/<!DOCTYPE/i.test(content))throw Error('GPX-Dateien mit DTD werden nicht unterstützt.');
+  if(/<!DOCTYPE/i.test(content))throw Error(tr("GPX-Dateien mit DTD werden nicht unterstützt."));
   const doc=new DOMParser().parseFromString(content,'application/xml');
-  if(doc.querySelector('parsererror'))throw Error('Die Datei enthält ungültiges XML.');
+  if(doc.querySelector('parsererror'))throw Error(tr("Die Datei enthält ungültiges XML."));
   const root=doc.documentElement;
-  if(root.localName!=='gpx')throw Error('Keine gültige GPX-Datei: <gpx> fehlt.');
+  if(root.localName!=='gpx')throw Error(tr("Keine gültige GPX-Datei: <gpx> fehlt."));
   const namespaceAttrs:Record<string,string>={};
   for(const a of Array.from(root.attributes)){if(a.name.startsWith('xmlns:'))namespaceAttrs[a.name]=a.value;}
   const tracks:GPXTrack[]=[];
@@ -41,7 +42,7 @@ export function parseGPX(content:string,fileName='Import.gpx',offset=0):{tracks:
   }
   for(const rte of children(root,'rte'))make(rte,'route',[children(rte,'rtept').map(parsePoint)]);
   const waypoints=children(root,'wpt').map(parsePoint);
-  if(!tracks.length&&!waypoints.length)throw Error('Die GPX-Datei enthält keine Tracks, Routen oder Wegpunkte.');
+  if(!tracks.length&&!waypoints.length)throw Error(tr("Die GPX-Datei enthält keine Tracks, Routen oder Wegpunkte."));
   return {tracks,waypoints,metadata:xml(child(root,'metadata')),namespaceAttrs};
 }
 const put=(parent:Element,key:string,v:unknown,doc:Document)=>{
@@ -51,7 +52,7 @@ const put=(parent:Element,key:string,v:unknown,doc:Document)=>{
 function attachXml(doc:Document,parent:Element,raw?:string){
   if(!raw)return;
   const parsed=new DOMParser().parseFromString(raw,'application/xml');
-  if(parsed.querySelector('parsererror'))throw Error('Erweiterungsdaten enthalten ungültiges XML.');
+  if(parsed.querySelector('parsererror'))throw Error(tr("Erweiterungsdaten enthalten ungültiges XML."));
   parent.appendChild(doc.importNode(parsed.documentElement,true));
 }
 function writePoint(doc:Document,parent:Element,p:GPSPoint,tag:string){
@@ -99,7 +100,7 @@ export function exportGPX(project:Project,trackIds?:string[],onlyPoints?:GPSPoin
   }
   const result='<?xml version="1.0" encoding="UTF-8"?>\n'+new XMLSerializer().serializeToString(doc);
   const verify=new DOMParser().parseFromString(result,'application/xml');
-  if(verify.querySelector('parsererror'))throw Error('Die erzeugte GPX-Datei konnte nicht validiert werden.');
+  if(verify.querySelector('parsererror'))throw Error(tr("Die erzeugte GPX-Datei konnte nicht validiert werden."));
   return result;
 }
 export function download(text:string,filename:string,type='application/gpx+xml'){

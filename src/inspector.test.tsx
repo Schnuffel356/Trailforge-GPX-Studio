@@ -12,7 +12,7 @@ vi.mock('./MapCanvas',()=>({MapCanvas:(props:ComponentProps<typeof MapCanvas>)=>
 vi.mock('./ChartPanel',()=>({ChartPanel:()=>null}));
 vi.mock('./storage',async(importOriginal)=>{
   const storage=await importOriginal<typeof import('./storage')>();
-  return {...storage,getProjects:async()=>[{...emptyProject(),...parseGPX(fixture)}],saveProject:vi.fn()};
+  return {...storage,getProjects:async()=>[{...emptyProject(),...parseGPX(fixture)}],saveProject:vi.fn(async()=>{})};
 });
 
 it('zeigt nach Einfügen und Verschieben wieder die Eigenschaften desselben Tracks und wendet die automatische Optimierung an',async()=>{

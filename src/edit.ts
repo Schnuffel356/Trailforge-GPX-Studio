@@ -1,3 +1,4 @@
+import {tr} from './i18n';
 import {validatePoint} from './validation';
 import {distance} from './geo';
 import {GPSPoint,GPXTrack,Project,uid,pointLocation,deepCopy} from './types';
@@ -19,8 +20,8 @@ export function splitTrack(project:Project,trackId:string,pointId:string):Projec
   const [s,i]=pos,left=[...t.segments.slice(0,s),t.segments[s].slice(0,i+1)].filter(p=>p.length);
   const right=[t.segments[s].slice(i),...t.segments.slice(s+1)].filter(p=>p.length);
   if(!right.length||!left.length||right.flat().length<2||left.flat().length<2)return project;
-  next.tracks.splice(index,1,{...t,name:t.name+' · Teil 1',segments:left,segmentExtensions:t.segmentExtensions?.slice(0,s+1)},
-    {...t,id:uid(),name:t.name+' · Teil 2',segments:right.map(seg=>seg.map(p=>({...p,id:uid()}))),segmentExtensions:t.segmentExtensions?.slice(s)});
+  next.tracks.splice(index,1,{...t,name:t.name+(" "+tr("· Teil 1")),segments:left,segmentExtensions:t.segmentExtensions?.slice(0,s+1)},
+    {...t,id:uid(),name:t.name+(" "+tr("· Teil 2")),segments:right.map(seg=>seg.map(p=>({...p,id:uid()}))),segmentExtensions:t.segmentExtensions?.slice(s)});
   return next;
 }
 export function reverseTrack(project:Project,id:string):Project{

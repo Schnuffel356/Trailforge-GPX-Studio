@@ -1,3 +1,4 @@
+import {tr} from './i18n';
 import {useEffect,useRef} from 'react';
 import L from 'leaflet';
 import {createMapLayer} from './mapLayers';
@@ -41,7 +42,7 @@ export function MapCanvas(p:Props){
     showEurope(map);mapRef.current=map;
     layers.current={tracks:L.layerGroup().addTo(map),selection:L.layerGroup().addTo(map),hover:L.layerGroup().addTo(map),waypoints:L.layerGroup().addTo(map),renderer:L.canvas({padding:.3}).addTo(map)};
     overlay.current=new TrackOverlay().addTo(map);
-    L.control.zoom({position:'bottomright'}).addTo(map);L.control.scale({position:'bottomleft',imperial:false}).addTo(map);
+    L.control.scale({position:'bottomleft',imperial:false}).addTo(map);
     let last=0;map.on('mousemove',e=>{if(performance.now()-last<100)return;last=performance.now();pRef.current.onCoords(e.latlng.lat,e.latlng.lng);});
     map.on('click',e=>{
       const current=pRef.current;if(current.mode==='waypoint'){current.onAddWaypoint(round(e.latlng.lat),round(e.latlng.lng));return;}
@@ -60,6 +61,13 @@ export function MapCanvas(p:Props){
   useEffect(()=>{
     const map=mapRef.current;
     if (!map) return;
+    const english = p.settings.language === 'en';
+    const control = L.control.zoom({position:'bottomright', zoomInTitle:english?'Zoom in':'Vergrößern', zoomOutTitle:english?'Zoom out':'Verkleinern'}).addTo(map);
+    return ()=>{control.remove()};
+  },[p.settings.language]);
+  useEffect(()=>{
+    const map=mapRef.current;
+    if(!map)return;
     const tile=createMapLayer(p.mapStyle).addTo(map);
     let reported=false;
     const failed=()=>{
@@ -102,13 +110,13 @@ export function MapCanvas(p:Props){
       }
       const all=flat(track);
       if(p.settings.directions&&all.length){
-        for(const [q,label,css] of [[all[0],'Start','start'],[all.at(-1)!,'Ziel','finish']] as const)
+        for(const [q,label,css] of [[all[0],'Start','start'],[all.at(-1)!,tr("Ziel"),'finish']] as const)
           L.marker(loc(q),{interactive:false,keyboard:false,icon:L.divIcon({className:'route-endpoint '+css,html:'<span>'+label+'</span>',iconSize:[44,20],iconAnchor:css==='start'?[44,25]:[0,-5]})}).addTo(g.tracks);
       }
     }
-  },[p.project.tracks,p.settings.width,p.settings.colorBy,p.settings.directions]);
+  },[p.project.tracks,p.settings.width,p.settings.colorBy,p.settings.directions,p.settings.language]);
   useEffect(()=>{overlay.current?.setTracks(p.project.tracks);},[p.project.tracks]);
-  useEffect(()=>{overlay.current?.setAppearance(p.selectedTrackId,p.selectedIds,p.settings.pointSize,p.settings.directions);},[p.selectedTrackId,p.selectedIds,p.settings.pointSize,p.settings.directions]);
+  useEffect(()=>{overlay.current?.setAppearance(p.selectedTrackId,p.selectedIds,p.settings.pointSize,p.settings.directions);},[p.selectedTrackId,p.selectedIds,p.settings.pointSize,p.settings.directions,p.settings.language]);
   useEffect(()=>{
     const g=layers.current,map=mapRef.current;if(!g||!map)return;g.selection.clearLayers();
     const track=p.project.tracks.find(t=>t.id===p.selectedTrackId);if(!track?.visible)return;
@@ -128,12 +136,12 @@ export function MapCanvas(p:Props){
   useEffect(()=>{const g=layers.current;if(!g)return;g.waypoints.clearLayers();
     for(const w of p.project.waypoints){const symbols:Record<string,string>={Flag:'⚑',Summit:'▲',Water:'≈',Camp:'⌂',Parking:'P',Food:'●',Bike:'◉',Waypoint:'◆'};
       const marker=L.marker(loc(w),{draggable:true,icon:L.divIcon({className:'',html:`<div class="waypoint-marker">${symbols[w.sym||'Flag']||'◆'}</div>`,iconSize:[26,30],iconAnchor:[13,29]})}).addTo(g.waypoints);
-      const label=document.createElement('span');label.textContent=w.name||'Wegpunkt';marker.bindTooltip(label);
+      const label=document.createElement('span');label.textContent=w.name||tr("Wegpunkt");marker.bindTooltip(label);
       marker.on('click',()=>pRef.current.onWaypointSelect(w.id));marker.on('dragend',()=>{const ll=marker.getLatLng();pRef.current.onWaypointMove(w.id,round(ll.lat),round(ll.lng));});}
-  },[p.project.waypoints]);
+  },[p.project.waypoints,p.settings.language]);
   useEffect(()=>{const map=mapRef.current;if(!map||!p.fitVersion)return;const points=[...p.project.tracks.flatMap(flat),...p.project.waypoints];if(points.length)map.fitBounds(L.latLngBounds(points.map(loc)),{padding:[45,45],maxZoom:17});else showEurope(map);},[p.fitVersion]);
   useEffect(()=>{const map=mapRef.current;if(!map||!p.focusVersion)return;const track=p.project.tracks.find(t=>t.id===p.selectedTrackId),point=track&&flat(track).find(q=>q.id===p.selectedPointId);
     if(point)map.flyTo(loc(point),Math.max(map.getZoom(),15),{duration:.4});else if(track&&flat(track).length)map.fitBounds(L.latLngBounds(flat(track).map(loc)),{padding:[40,40],maxZoom:17});
   },[p.focusVersion]);
-  return <div ref={ref} className="map-element" aria-label="Interaktive Karte"/>;
+  return <div ref={ref} className="map-element" aria-label={tr("Interaktive Karte")}/>;
 }
