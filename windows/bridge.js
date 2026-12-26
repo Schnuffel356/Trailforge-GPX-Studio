@@ -25,6 +25,6 @@ document.addEventListener('click', async event => {
       fallback.remove();
       return;
     }
-    alert('Speichern fehlgeschlagen. ' + error.message);
+    alert((document.documentElement.lang === 'en' ? 'Save failed. ' : 'Speichern fehlgeschlagen. ') + error.message);
   }
 });
