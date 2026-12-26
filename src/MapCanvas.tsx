@@ -18,6 +18,8 @@ type Props={
   onWaypointMove:(id:string,lat:number,lon:number)=>void;
   onWaypointSelect:(id:string)=>void;onCoords:(lat:number,lon:number)=>void;onMapFallback:()=>void;
 };
+const showEurope = (map: L.Map) =>
+  map.fitBounds([[34, -25], [72, 60]], {padding: [8, 8], animate: false});
 const round=(n:number)=>Number(n.toFixed(6));
 function closestEdge(map:L.Map,p:L.LatLng,segments:GPSPoint[][]){
   const target=map.latLngToLayerPoint(p);let best=Infinity,out={segment:0,index:1};
@@ -35,7 +37,8 @@ export function MapCanvas(p:Props){
   const indexCache=useRef(new WeakMap<GPXTrack,PointIndex>());
   useEffect(()=>{
     if(!ref.current)return;
-    const map=L.map(ref.current,{zoomControl:false,preferCanvas:true,worldCopyJump:true,scrollWheelZoom:true}).setView([49.44,7.77],11);mapRef.current=map;
+    const map=L.map(ref.current,{zoomControl:false,preferCanvas:true,worldCopyJump:true,scrollWheelZoom:true,zoomSnap:0.25});
+    showEurope(map);mapRef.current=map;
     layers.current={tracks:L.layerGroup().addTo(map),selection:L.layerGroup().addTo(map),hover:L.layerGroup().addTo(map),waypoints:L.layerGroup().addTo(map),renderer:L.canvas({padding:.3}).addTo(map)};
     overlay.current=new TrackOverlay().addTo(map);
     L.control.zoom({position:'bottomright'}).addTo(map);L.control.scale({position:'bottomleft',imperial:false}).addTo(map);
@@ -128,7 +131,7 @@ export function MapCanvas(p:Props){
       const label=document.createElement('span');label.textContent=w.name||'Wegpunkt';marker.bindTooltip(label);
       marker.on('click',()=>pRef.current.onWaypointSelect(w.id));marker.on('dragend',()=>{const ll=marker.getLatLng();pRef.current.onWaypointMove(w.id,round(ll.lat),round(ll.lng));});}
   },[p.project.waypoints]);
-  useEffect(()=>{const map=mapRef.current;if(!map||!p.fitVersion)return;const points=[...p.project.tracks.flatMap(flat),...p.project.waypoints];if(points.length)map.fitBounds(L.latLngBounds(points.map(loc)),{padding:[45,45],maxZoom:17});},[p.fitVersion]);
+  useEffect(()=>{const map=mapRef.current;if(!map||!p.fitVersion)return;const points=[...p.project.tracks.flatMap(flat),...p.project.waypoints];if(points.length)map.fitBounds(L.latLngBounds(points.map(loc)),{padding:[45,45],maxZoom:17});else showEurope(map);},[p.fitVersion]);
   useEffect(()=>{const map=mapRef.current;if(!map||!p.focusVersion)return;const track=p.project.tracks.find(t=>t.id===p.selectedTrackId),point=track&&flat(track).find(q=>q.id===p.selectedPointId);
     if(point)map.flyTo(loc(point),Math.max(map.getZoom(),15),{duration:.4});else if(track&&flat(track).length)map.fitBounds(L.latLngBounds(flat(track).map(loc)),{padding:[40,40],maxZoom:17});
   },[p.focusVersion]);

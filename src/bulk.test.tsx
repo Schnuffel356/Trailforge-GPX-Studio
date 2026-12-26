@@ -20,10 +20,10 @@ it('verwaltet 50 Tracks, optimiert nur die Auswahl und entfernt gelöschte Track
   const confirm=vi.fn(()=>true);
   vi.stubGlobal('confirm',confirm);
   initial=emptyProject();
-  initial.waypoints=[{id:'poi',lat:49,lon:7}];
+  initial.waypoints=[{id:'poi',lat:46,lon:2}];
   initial.tracks=Array.from({length:50},(_,i)=>({
     id:String(i),name:'Tour '+i,color:'#abcdef',visible:i%2===0,kind:'track',
-    segments:[[0,1,2,900].map((n,j)=>({id:i+'-'+j,lat:49,lon:7+n/10000}))]
+    segments:[[0,1,2,900].map((n,j)=>({id:i+'-'+j,lat:46,lon:2+n/10000}))]
   }));
   const host=document.createElement('div');
   const root=createRoot(host);

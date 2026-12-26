@@ -48,8 +48,8 @@ describe('Trackbearbeitung und Statistik',()=>{
   });
   it('verschiebt, fügt ein und löscht GPS-Punkte',()=>{
     let p=fixture(),t=p.tracks[0],point=t.segments[0][1];
-    p=editPoint(p,t.id,point.id,{lat:49.5,lon:7.9});expect(p.tracks[0].segments[0][1].lat).toBe(49.5);
-    const inserted={id:uid(),lat:49.45,lon:7.8};
+    p=editPoint(p,t.id,point.id,{lat:46.5,lon:2.9});expect(p.tracks[0].segments[0][1].lat).toBe(46.5);
+    const inserted={id:uid(),lat:46.45,lon:2.8};
     p.tracks[0].segments[0].splice(2,0,inserted);expect(p.tracks[0].segments[0]).toHaveLength(5);
     p=deletePoints(p,t.id,[inserted.id]);expect(p.tracks[0].segments[0]).toHaveLength(4);
   });
@@ -84,7 +84,7 @@ describe('Trackbearbeitung und Statistik',()=>{
     history.push(original);
     const changed=editPoint(original,original.tracks[0].id,original.tracks[0].segments[0][0].id,{lat:50});
     const restored=history.undo(changed)!;
-    expect(restored.tracks[0].segments[0][0].lat).toBe(49.4441);
+    expect(restored.tracks[0].segments[0][0].lat).toBe(46);
     expect(history.redo(restored)?.tracks[0].segments[0][0].lat).toBe(50);
     history.undo(changed);history.push(restored);expect(history.redo(restored)).toBeUndefined();
   });
@@ -100,7 +100,7 @@ describe('Lokale Projekte',()=>{
 
 describe('Datenintegrität und große Tracks',()=>{
   it('zählt kleine stetige Anstiege trotz Höhenfilter',()=>{
-    const t=fixture().tracks[0];t.segments=[[0,1,2,3,4,5,6].map((i)=>({id:String(i),lat:49+i*.001,lon:7,ele:100+i}))];
+    const t=fixture().tracks[0];t.segments=[[0,1,2,3,4,5,6].map((i)=>({id:String(i),lat:46+i*.001,lon:2,ele:100+i}))];
     expect(analyze(t,DEFAULT_SETTINGS).stats.gain).toBe(6);
   });
   it('kennzeichnet Höhen und Zeiten ohne Messwerte als nicht verfügbar',()=>{
@@ -117,7 +117,7 @@ describe('Datenintegrität und große Tracks',()=>{
   it('behält Abschnittsgrenzen und fügt Punkte ohne erfundene Messwerte ein',()=>{
     const p=fixture(),t=p.tracks[0],ids=t.segments.flat().slice(2,6).map(p=>p.id);
     expect(sectionTrack(t,ids).segments).toHaveLength(2);
-    const added=insertPoint(p,t.id,0,1,{id:'new',lat:49,lon:7});
+    const added=insertPoint(p,t.id,0,1,{id:'new',lat:46,lon:2});
     expect(added.tracks[0].segments[0][1].time).toBeUndefined();expect(added.tracks[0].segments[0][1].ele).toBeUndefined();
   });
   it('erhält Route-Erweiterungen in GPX-konformer Reihenfolge',()=>{
@@ -126,15 +126,15 @@ describe('Datenintegrität und große Tracks',()=>{
     expect(rte.lastElementChild?.localName).toBe('extensions');
   });
   it('erhält zusätzliche GPX-Punktdaten und Segment-Erweiterungen',()=>{
-    const xml='<gpx xmlns="http://www.topografix.com/GPX/1/1" version="1.1"><trk><trkseg><trkpt lat="49" lon="7"><sat>9</sat><hdop>1.2</hdop></trkpt><extensions><test xmlns="urn:test">abc</test></extensions></trkseg></trk></gpx>';
+    const xml='<gpx xmlns="http://www.topografix.com/GPX/1/1" version="1.1"><trk><trkseg><trkpt lat="46" lon="2"><sat>9</sat><hdop>1.2</hdop></trkpt><extensions><test xmlns="urn:test">abc</test></extensions></trkseg></trk></gpx>';
     const p={...emptyProject(),...parseGPX(xml)};const out=exportGPX(p);expect(out).toContain('<sat>9</sat>');expect(out).toContain('abc');expect(parseGPX(out).tracks[0].segmentExtensions?.[0]).toContain('abc');
   });
   it('weist ungültige Sicherungsdateien und Zeitstempel zurück',()=>{
     expect(()=>validateProject({tracks:[],waypoints:[]})).toThrow();const p=fixture();p.tracks[0].segments[0][0].time='keine Zeit';expect(()=>exportGPX(p)).toThrow();
-    expect(()=>parseGPX('<gpx><wpt lat="49" lon="7"><time>morgen</time></wpt></gpx>')).toThrow();
+    expect(()=>parseGPX('<gpx><wpt lat="46" lon="2"><time>morgen</time></wpt></gpx>')).toThrow();
   });
   it('findet den richtigen Punkt in einem räumlichen Index mit 50.000 Punkten',()=>{
-    const points=Array.from({length:50000},(_,i)=>({id:String(i),lat:49+i*.00001,lon:7+i*.00001}));
+    const points=Array.from({length:50000},(_,i)=>({id:String(i),lat:46+i*.00001,lon:2+i*.00001}));
     const index=new PointIndex(points);expect(index.nearest({lat:points[31415].lat+.000001,lon:points[31415].lon})?.id).toBe('31415');
   });
 });
@@ -156,7 +156,7 @@ describe('Export und Segmentdetails',()=>{
     expect(out.tracks[0].segmentExtensions).toEqual(['second']);
   });
   it('analysiert 50.001 Punkte ohne Veränderung der Originaldaten',()=>{
-    const t=fixture().tracks[0];t.segments=[Array.from({length:50001},(_,i)=>({id:String(i),lat:49+i*.000001,lon:7,ele:100+i*.001}))];
+    const t=fixture().tracks[0];t.segments=[Array.from({length:50001},(_,i)=>({id:String(i),lat:46+i*.000001,lon:2,ele:100+i*.001}))];
     const result=analyze(t,DEFAULT_SETTINGS);expect(result.samples).toHaveLength(50001);expect(result.stats.meters).toBeGreaterThan(5500);
     expect(t.segments[0][50000].ele).toBe(150);expect(result.stats.gain).toBeGreaterThan(45);
   });

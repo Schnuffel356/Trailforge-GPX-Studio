@@ -45,7 +45,7 @@ export default function App(){
   const [range,setRange]=useState<[number,number]|null>(null);
   const [hoveredId,setHoveredId]=useState<string|null>(null);
   const [fitVersion,setFitVersion]=useState(0),[focusVersion,setFocusVersion]=useState(0);
-  const [coords,setCoords]=useState<[number,number]>([49.44,7.77]);
+  const [coords,setCoords]=useState<[number,number]|null>(null);
   const [toast,setToast]=useState(''),[savedProjects,setSavedProjects]=useState<Project[]>([]);
   const [renameId,setRenameId]=useState<string|null>(null),[isDragging,setIsDragging]=useState(false);
   const [timeOffset,setTimeOffset]=useState(0),[trackDate,setTrackDate]=useState(''),[outlierIds,setOutlierIds]=useState<string[]>([]);
@@ -388,7 +388,7 @@ export default function App(){
           {mode!=='select'&&<div className="mode-tip"><span className="pulse-dot"/>{mode==='add'?'Klicke auf die Tracklinie, um einen Punkt einzufügen.':mode==='cut'?'Klicke auf den Track, um ihn am nächsten Punkt zu teilen.':'Klicke auf die Karte, um einen Wegpunkt zu setzen.'}<button onClick={()=>setMode('select')}><X size={14}/></button></div>}
           {project.tracks.some(t=>t.visible)&&mode==='select'&&<div className="map-point-hint"><b>{project.tracks.filter(t=>t.visible).reduce((n,t)=>n+flat(t).length,0).toLocaleString('de-DE')} GPS-Punkte · alle dargestellt</b><span>Punkt anklicken → markierten Punkt ziehen{settings.directions?' · Pfeile: Start → Ziel':''}</span></div>}
           {active&&(point||waypoint)&&<button className="map-properties" onClick={showTrackProperties}><SlidersHorizontal size={15}/> Trackeigenschaften</button>}
-          <div className="map-coordinate-chip">{Math.abs(coords[0]).toFixed(5)}° {coords[0]>=0?'N':'S'} &nbsp; {Math.abs(coords[1]).toFixed(5)}° {coords[1]>=0?'E':'W'}</div>
+          {coords && <div className="map-coordinate-chip">{Math.abs(coords[0]).toFixed(5)}° {coords[0]>=0?'N':'S'} &nbsp; {Math.abs(coords[1]).toFixed(5)}° {coords[1]>=0?'E':'W'}</div>}
           <div className="map-float-controls">
             <IconButton title={settings.directions?'Fahrtrichtung ausblenden':'Fahrtrichtung anzeigen'} active={settings.directions} onClick={()=>updateSettings({directions:!settings.directions})}><ArrowUpRight size={18}/></IconButton>
             <IconButton title="Alle Tracks einpassen (F)" onClick={()=>setFitVersion(v=>v+1)}><Maximize size={17}/></IconButton>

@@ -28,12 +28,12 @@ it('zeigt nach Einfügen und Verschieben wieder die Eigenschaften desselben Trac
   try {
     await act(async()=>root.render(<App/>));
     const track=map.project.tracks[0];
-    await act(async()=>map.onInsert(track.id,0,1,49.445,7.767));
+    await act(async()=>map.onInsert(track.id,0,1,60.0001,15.0001));
     const id=map.selectedPointId!;
-    await act(async()=>map.onMove(track.id,id,49.446,7.768));
+    await act(async()=>map.onMove(track.id,id,60.0002,15.0002));
     await click('.inspector-back');
     expect(host.querySelector('.inspector-track-heading')?.textContent).toContain(track.name);
-    expect(map.project.tracks[0].segments[0][1]).toMatchObject({id,lat:49.446,lon:7.768});
+    expect(map.project.tracks[0].segments[0][1]).toMatchObject({id,lat:60.0002,lon:15.0002});
     await act(async()=>map.onSelect(track.id,id,false));
     await click('.map-properties');
     expect(map.selectedPointId).toBeNull();
